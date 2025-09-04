@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MoviePickr — онлайн подбор фильмов</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <meta name="theme-color" content="#0b0b0b">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Firebase SDKs (will be configured in settings) -->
+  <script src="https://www.gstatic.com/firebasejs/9.24.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.24.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.24.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="left">
+      <h1 id="appTitle">🎬 MoviePickr</h1>
+      <select id="lang" aria-label="language">
+        <option value="ru">RU</option>
+        <option value="ua">UA</option>
+        <option value="en">EN</option>
+      </select>
+    </div>
+    <div class="right">
+      <button id="themeBtn" class="btn">🌓</button>
+      <button id="authBtn" class="btn">Вход</button>
+      <button id="settingsBtn" class="btn">⚙️</button>
+      <button id="installBtn" class="btn" hidden>Установить</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="search">
+      <input id="query" placeholder="Найти по названию, актеру, настроению..." autocomplete="off">
+      <div class="filters">
+        <select id="type"><option value="">Тип: все</option><option value="movie">Фильмы</option><option value="series">Сериалы</option></select>
+        <select id="genre"><option value="">Жанр</option><option>Драма</option><option>Фантастика</option><option>Комедия</option><option>Триллер</option></select>
+        <select id="mood"><option value="">Настроение</option><option>Легкий</option><option>Напряженный</option><option>Романтичный</option></select>
+        <select id="platform"><option value="">Платформа</option><option>Netflix</option><option>HBO Max</option><option>Prime Video</option><option>Megogo</option><option>Apple TV+</option></select>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="recTitle">Рекомендации</h2>
+      <div id="results" class="cards"></div>
+    </section>
+
+    <section>
+      <h2 id="listsTitle">Мои списки</h2>
+      <div class="tabs">
+        <button class="tab active" data-tab="wishlist" id="tab-wish">Хочу посмотреть</button>
+        <button class="tab" data-tab="watched" id="tab-watched">Просмотрено</button>
+      </div>
+      <div id="wishlist" class="cards"></div>
+      <div id="watched" class="cards hidden"></div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-body">
+      <h3 id="settingsTitle">Настройки</h3>
+      <label>Firebase config (пусто — не использовать):<textarea id="fbConfig" placeholder='{"apiKey":"...","authDomain":"...","projectId":"..."}'></textarea></label>
+      <label>TMDB API Key (обязательно для данных):<input id="tmdbKey" placeholder="TMDB API Key"></label>
+      <label>Страна (ISO2) для providers: <input id="country" maxlength="2" placeholder="UA"></label>
+      <div class="row">
+        <button id="saveSettings" class="btn">Сохранить</button>
+        <button id="clearSettings" class="btn">Очистить</button>
+        <button id="closeModal" class="btn">Закрыть</button>
+      </div>
+      <hr/>
+      <p style="font-size:13px;color:#aab">Локализация</p>
+      <div style="display:flex;gap:8px">
+        <button id="setRu" class="btn">RU</button><button id="setUa" class="btn">UA</button><button id="setEn" class="btn">EN</button>
+      </div>
+    </div>
+  </div>
+
+  <template id="cardTpl">
+    <article class="card">
+      <img class="poster" alt="poster">
+      <div class="meta">
+        <h3 class="title"></h3>
+        <p class="sub"></p>
+        <p class="tags"></p>
+      </div>
+      <div class="actions">
+        <button class="btn add">➕</button>
+        <button class="btn mark">✅</button>
+        <button class="btn providers">🔎</button>
+        <button class="btn like">♥</button>
+      </div>
+    </article>
+  </template>
+
+  <footer class="foot">v1.2 • online • sync via Firebase (optional)</footer>
+
+  <script src="app-online.js"></script>
+</body>
+</html>
